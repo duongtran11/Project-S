@@ -17,9 +17,22 @@ namespace App.Runtime.Agent
 
         private float _moveInput;
         private float _jumpInput;
-        private bool _isGrounded;
-        private bool _isJumping;
-        private bool _isFalling;
+        public bool _isGrounded = true;
+        public bool _isJumping;
+        public bool _isFalling;
+        public bool _isAttacking;
+        public bool IsAttacking
+        {
+            get
+            {
+                _isAttacking = _animator.GetBool(AnimatorString.Agent.IsAttackSingle);
+                return _isAttacking;
+            }
+            set
+            {
+                _isAttacking = value;
+            }
+        }
 
         void Awake()
         {
@@ -30,10 +43,13 @@ namespace App.Runtime.Agent
         void FixedUpdate()
         {
             // Handle moving left and right
-            _rb.linearVelocity = new Vector2(_moveInput * _moveVelocity, _rb.linearVelocity.y);
-            if (_isGrounded)
+            if (!IsAttacking)
             {
-                _animator.SetBool(AnimatorString.Agent.IsRunning, _moveInput != 0);
+                _rb.linearVelocity = new Vector2(_moveInput * _moveVelocity, _rb.linearVelocity.y);
+                if (_isGrounded)
+                {
+                    _animator.SetBool(AnimatorString.Agent.IsRunning, _moveInput != 0);
+                }
             }
 
             // Handle falling
@@ -65,6 +81,22 @@ namespace App.Runtime.Agent
                 _isGrounded = false;
                 _isJumping = true;
                 _animator.SetTrigger(AnimatorString.Agent.JumpTrigger);
+            }
+        }
+        public void Attack(InputAction.CallbackContext ctx)
+        {
+            if (_isGrounded)
+            {
+                _isAttacking = true;
+                _animator.SetBool(AnimatorString.Agent.IsAttackSingle, true);
+            }
+        }
+        public void AttackCombo(InputAction.CallbackContext ctx)
+        {
+            if (_isGrounded)
+            {
+                _isAttacking = true;
+                _animator.SetBool(AnimatorString.Agent.IsAttackCombo, true);
             }
         }
         private void SetFacingDirection(float direction)
