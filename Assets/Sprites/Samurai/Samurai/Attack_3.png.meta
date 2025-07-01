@@ -131,12 +131,12 @@ TextureImporter:
       name: Attack_3_0
       rect:
         serializedVersion: 2
-        x: 30
+        x: 31
         y: 0
-        width: 47
-        height: 67
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 45
+        height: 66
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5151515}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -153,12 +153,12 @@ TextureImporter:
       name: Attack_3_1
       rect:
         serializedVersion: 2
-        x: 135
+        x: 136
         y: 0
-        width: 69
-        height: 66
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 67
+        height: 65
+      alignment: 9
+      pivot: {x: 0.33582088, y: 0.52307695}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -175,12 +175,12 @@ TextureImporter:
       name: Attack_3_2
       rect:
         serializedVersion: 2
-        x: 274
+        x: 275
         y: 0
-        width: 89
-        height: 69
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 95
+        height: 68
+      alignment: 9
+      pivot: {x: 0.23684211, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -194,59 +194,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Attack_3_3
-      rect:
-        serializedVersion: 2
-        x: 356
-        y: 40
-        width: 8
-        height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: eb5d277d259a3c4a0800000000000000
-      internalID: -6574224857763752514
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Attack_3_4
-      rect:
-        serializedVersion: 2
-        x: 359
-        y: 35
-        width: 12
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ce957fccd67ce31a0800000000000000
-      internalID: -6827800710642968084
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: Attack_3_5
       rect:
         serializedVersion: 2
-        x: 402
+        x: 403
         y: 0
-        width: 78
-        height: 71
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 76
+        height: 70
+      alignment: 9
+      pivot: {x: 0.29605263, y: 0.4857143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -263,7 +219,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 70fa321dd092eef4fb5f89bf869ce08d
     internalID: 0
     vertices: []
     indices: 

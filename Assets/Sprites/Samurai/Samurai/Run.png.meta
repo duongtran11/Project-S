@@ -137,12 +137,12 @@ TextureImporter:
       name: Run_0
       rect:
         serializedVersion: 2
-        x: 9
+        x: 10
         y: 0
-        width: 56
-        height: 66
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 54
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.52307695}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +159,12 @@ TextureImporter:
       name: Run_1
       rect:
         serializedVersion: 2
-        x: 138
+        x: 139
         y: 0
-        width: 56
-        height: 65
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 54
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.53125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +181,12 @@ TextureImporter:
       name: Run_2
       rect:
         serializedVersion: 2
-        x: 266
+        x: 267
         y: 0
-        width: 56
-        height: 64
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 54
+        height: 63
+      alignment: 9
+      pivot: {x: 0.5, y: 0.53968257}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +203,12 @@ TextureImporter:
       name: Run_3
       rect:
         serializedVersion: 2
-        x: 395
+        x: 396
         y: 0
-        width: 56
-        height: 64
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 54
+        height: 63
+      alignment: 9
+      pivot: {x: 0.5, y: 0.53968257}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +225,12 @@ TextureImporter:
       name: Run_4
       rect:
         serializedVersion: 2
-        x: 522
+        x: 523
         y: 0
-        width: 56
-        height: 66
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 54
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.52307695}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +247,12 @@ TextureImporter:
       name: Run_5
       rect:
         serializedVersion: 2
-        x: 650
+        x: 651
         y: 0
-        width: 56
-        height: 65
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 54
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.53125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +269,12 @@ TextureImporter:
       name: Run_6
       rect:
         serializedVersion: 2
-        x: 778
+        x: 779
         y: 0
-        width: 56
-        height: 64
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 54
+        height: 63
+      alignment: 9
+      pivot: {x: 0.5, y: 0.53968257}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +291,12 @@ TextureImporter:
       name: Run_7
       rect:
         serializedVersion: 2
-        x: 906
+        x: 907
         y: 0
-        width: 57
-        height: 65
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 55
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.53125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,7 +313,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 150c4b7cd18f99649904e6f7e47bbfbc
     internalID: 0
     vertices: []
     indices: 
