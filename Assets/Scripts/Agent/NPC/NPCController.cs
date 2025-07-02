@@ -1,0 +1,92 @@
+using App.Runtime.Utilities;
+using UnityEngine;
+
+public class NPCController : MonoBehaviour
+{
+    private Rigidbody2D _rb;
+    private Animator _animator;
+
+    #region Serialized field
+    [SerializeField] private Transform _target;
+    [SerializeField] private float _walkSpeed = 1f;
+    [SerializeField] private float _runSpeed = 2f;
+    [SerializeField] private float _jumpForce = 5f;
+    #endregion
+
+    public bool _isGrounded = true;
+    public bool _isJumping;
+    public bool _isFalling;
+    public bool _isAttacking;
+    public bool IsAttacking
+    {
+        get
+        {
+            _isAttacking = _animator.GetBool(AnimatorString.Agent.IsAttackSingle);
+            return _isAttacking;
+        }
+        set
+        {
+            _isAttacking = value;
+        }
+    }
+
+    public bool IsBlocking { get; private set; }
+
+    private void Awake()
+    {
+        _rb = GetComponent<Rigidbody2D>();
+        _animator = GetComponent<Animator>();
+    }
+    private void FixedUpdate()
+    {
+        Walk();
+    }
+    private void Walk()
+    {
+        int direction = SetFacingDirection();
+        _rb.linearVelocity = new Vector2(_walkSpeed * direction, _rb.linearVelocity.y);
+        _animator.SetBool(AnimatorString.Agent.IsRunning, false);
+    }
+    private void Run()
+    {
+        int direction = SetFacingDirection();
+        _rb.linearVelocity = new Vector2(_runSpeed * direction, _rb.linearVelocity.y);
+        _animator.SetBool(AnimatorString.Agent.IsRunning, true);
+    }
+    private void Jump()
+    {
+        if (!_isGrounded)
+        {
+            return;
+        }
+        _rb.linearVelocity = new Vector2(_rb.linearVelocity.x, _jumpForce);
+        _animator.SetTrigger(AnimatorString.Agent.JumpTrigger);
+    }
+    private void Attack()
+    {
+        if (!_isGrounded)
+        {
+            return;
+        }
+        IsAttacking = true;
+        _animator.SetBool(AnimatorString.Agent.IsAttackSingle, true);
+    }
+    private void Block()
+    {
+        if (!_isGrounded)
+        {
+            return;
+        }
+        IsBlocking = true;
+        _animator.SetBool(AnimatorString.Agent.IsBlocking, true);
+    }
+    private int SetFacingDirection()
+    {
+        var direction = _target.position.x >= transform.position.x ? 1 : -1;
+        if (direction > 0 != transform.localScale.x > 0)
+        {
+            transform.localScale *= new Vector2(-1f, 1f);
+        }
+        return direction;
+    }   
+}

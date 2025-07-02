@@ -11,7 +11,7 @@ namespace App.Runtime.Agent
         private Animator _animator;
 
         #region Serialized Properties
-        [SerializeField] private float _moveVelocity = 2f;
+        [SerializeField] private float _moveSpeed = 2f;
         [SerializeField] private float _jumpForce = 10f;
         #endregion
 
@@ -45,7 +45,7 @@ namespace App.Runtime.Agent
             // Handle moving left and right
             if (!IsAttacking)
             {
-                _rb.linearVelocity = new Vector2(_moveInput * _moveVelocity, _rb.linearVelocity.y);
+                _rb.linearVelocity = new Vector2(_moveInput * _moveSpeed, _rb.linearVelocity.y);
                 if (_isGrounded)
                 {
                     _animator.SetBool(AnimatorString.Agent.IsRunning, _moveInput != 0);
@@ -74,6 +74,10 @@ namespace App.Runtime.Agent
         }
         public void Jump(InputAction.CallbackContext ctx)
         {
+            if (!_isGrounded)
+            {
+                return;
+            }
             if (ctx.started)
             {
                 _jumpInput = ctx.ReadValue<float>();
