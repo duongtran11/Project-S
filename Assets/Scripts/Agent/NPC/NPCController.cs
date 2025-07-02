@@ -11,6 +11,11 @@ public class NPCController : MonoBehaviour
     [SerializeField] private float _walkSpeed = 1f;
     [SerializeField] private float _runSpeed = 2f;
     [SerializeField] private float _jumpForce = 5f;
+    [SerializeField] private float _maxAttackRange = 0.7f;
+    [SerializeField] private float _maxRangeToRun = 10f;
+    [SerializeField] private Transform _attack01hit;
+    [SerializeField] private Transform _attack02hit;
+    [SerializeField] private Transform _attack03hit;
     #endregion
 
     public bool _isGrounded = true;
@@ -39,19 +44,34 @@ public class NPCController : MonoBehaviour
     }
     private void FixedUpdate()
     {
-        Walk();
+        if (Mathf.Abs(_target.position.x - transform.position.x) < _maxAttackRange)
+        {
+            Attack();
+            // More attack logics
+        }
+        else
+        {
+            if (Mathf.Abs(_target.position.x - transform.position.x) <= _maxRangeToRun)
+            {
+                Walk();
+            }
+            else
+            {
+                Run();
+            }
+        }
     }
     private void Walk()
     {
         int direction = SetFacingDirection();
         _rb.linearVelocity = new Vector2(_walkSpeed * direction, _rb.linearVelocity.y);
-        _animator.SetBool(AnimatorString.Agent.IsRunning, false);
+        _animator.SetTrigger(AnimatorString.Agent.WalkTrigger);
     }
     private void Run()
     {
         int direction = SetFacingDirection();
         _rb.linearVelocity = new Vector2(_runSpeed * direction, _rb.linearVelocity.y);
-        _animator.SetBool(AnimatorString.Agent.IsRunning, true);
+        _animator.SetTrigger(AnimatorString.Agent.RunTrigger);
     }
     private void Jump()
     {
@@ -88,5 +108,5 @@ public class NPCController : MonoBehaviour
             transform.localScale *= new Vector2(-1f, 1f);
         }
         return direction;
-    }   
+    }
 }
