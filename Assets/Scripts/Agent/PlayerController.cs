@@ -19,20 +19,22 @@ namespace App.Runtime.Agent
 
         private float _moveInput;
         private float _jumpInput;
-        public bool _isGrounded = true;
-        public bool _isJumping;
-        public bool _isFalling;
-        public bool _isAttacking;
-        public bool IsAttacking
+        private bool _isGrounded = true;
+        private bool _isJumping;
+        private bool _isFalling;
+        private bool _isAttacking;
+        private bool _canMove = true;
+        private bool CanMove
         {
             get
             {
-                _isAttacking = _animator.GetBool(AnimatorString.Agent.IsAttackSingle);
-                return _isAttacking;
+                _canMove = _animator.GetBool(AnimatorString.Agent.CanMove);
+                return _canMove;
             }
             set
             {
-                _isAttacking = value;
+                _canMove = value;
+                _animator.SetBool(AnimatorString.Agent.CanMove, value);
             }
         }
 
@@ -45,7 +47,7 @@ namespace App.Runtime.Agent
         void FixedUpdate()
         {
             // Handle moving left and right
-            if (!IsAttacking)
+            if (CanMove)
             {
                 _rb.linearVelocity = new Vector2(_moveInput * _moveSpeed, _rb.linearVelocity.y);
                 if (_isGrounded)
@@ -91,19 +93,24 @@ namespace App.Runtime.Agent
         }
         public void Attack(InputAction.CallbackContext ctx)
         {
-            if (_isGrounded)
+            if (!_isGrounded)
+            {
+                return;
+            }
+            if (ctx.started)
             {
                 _isAttacking = true;
-                _animator.SetBool(AnimatorString.Agent.IsAttackSingle, true);
+                _animator.SetTrigger(AnimatorString.Agent.AttackTrigger);
+                CanMove = false;
             }
         }
-        public void AttackCombo(InputAction.CallbackContext ctx)
+        public void GotHit()
         {
-            if (_isGrounded)
-            {
-                _isAttacking = true;
-                _animator.SetBool(AnimatorString.Agent.IsAttackCombo, true);
-            }
+            _animator.SetTrigger(AnimatorString.Agent.GotHitTrigger);
+        }
+        public void Dead()
+        {
+            _animator.SetTrigger(AnimatorString.Agent.DeadTrigger);
         }
         private void SetFacingDirection(float direction)
         {
