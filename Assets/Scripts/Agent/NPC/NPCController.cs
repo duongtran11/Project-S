@@ -19,10 +19,12 @@ namespace App.Runtime.Agent
         [SerializeField] private float _maxRangeToRun = 10f;
         #endregion
 
-        public bool _isGrounded = true;
-        public bool _isJumping;
-        public bool _isFalling;
-        public bool _isAttacking;
+        private bool _isGrounded = true;
+        private bool _isJumping;
+        private bool _isFalling;
+        private bool _isAttacking;
+        private bool _isAlive = true;
+        private bool _canMove = true;
         public bool IsAttacking
         {
             get
@@ -35,6 +37,19 @@ namespace App.Runtime.Agent
                 _isAttacking = value;
             }
         }
+        private bool CanMove
+        {
+            get
+            {
+                _canMove = _animator.GetBool(AnimatorString.Agent.CanMove);
+                return _canMove;
+            }
+            set
+            {
+                _canMove = value;
+                _animator.SetBool(AnimatorString.Agent.CanMove, value);
+            }
+        }
 
         public bool IsBlocking { get; private set; }
 
@@ -45,6 +60,10 @@ namespace App.Runtime.Agent
         }
         private void FixedUpdate()
         {
+            if (!_isAlive)
+            {
+                return;
+            }
             if (Mathf.Abs(_target.position.x - transform.position.x) < _maxAttackRange)
             {
                 Attack();
@@ -113,11 +132,12 @@ namespace App.Runtime.Agent
 
         public void OnHit(int damage)
         {
-            if (_currentHealth <= _maxHealth)
+            _currentHealth -= damage;
+            if (_currentHealth > 0)
             {
-                _currentHealth -= damage;
+                _animator.SetTrigger(AnimatorString.Agent.GotHitTrigger);
             }
-            if (_currentHealth < 0)
+            else
             {
                 _animator.SetTrigger(AnimatorString.Agent.DeadTrigger);
             }

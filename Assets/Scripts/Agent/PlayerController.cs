@@ -23,6 +23,7 @@ namespace App.Runtime.Agent
         private bool _isJumping;
         private bool _isFalling;
         private bool _isAttacking;
+        private bool _isAlive = true;
         private bool _canMove = true;
         private bool CanMove
         {
@@ -46,6 +47,10 @@ namespace App.Runtime.Agent
 
         void FixedUpdate()
         {
+            if (!_isAlive)
+            {
+                return;
+            }
             // Handle moving left and right
             if (CanMove)
             {
@@ -101,7 +106,6 @@ namespace App.Runtime.Agent
             {
                 _isAttacking = true;
                 _animator.SetTrigger(AnimatorString.Agent.AttackTrigger);
-                CanMove = false;
             }
         }
         public void GotHit()
@@ -137,11 +141,12 @@ namespace App.Runtime.Agent
 
         public void OnHit(int damage)
         {
-            if (_currentHealth <= _maxHealth)
+            _currentHealth -= damage;
+            if (_currentHealth > 0)
             {
-                _currentHealth -= damage;
+                _animator.SetTrigger(AnimatorString.Agent.GotHitTrigger);
             }
-            if (_currentHealth < 0)
+            else
             {
                 _animator.SetTrigger(AnimatorString.Agent.DeadTrigger);
             }
