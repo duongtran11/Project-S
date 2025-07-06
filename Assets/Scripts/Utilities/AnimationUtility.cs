@@ -6,6 +6,7 @@ namespace App.Runtime.Utilities
         {
             public static readonly string WalkTrigger = "WalkTrigger";
             public static readonly string RunTrigger = "RunTrigger";
+            public static readonly string AttackTrigger = "Attack";
             public static readonly string JumpTrigger = "Jump";
             public static readonly string GotHitTrigger = "GotHit";
             public static readonly string DeadTrigger = "Dead";
@@ -17,6 +18,7 @@ namespace App.Runtime.Utilities
             public static readonly string IsFalling = "IsFalling";
             public static readonly string IsBlocking = "IsBlocking";
             public static readonly string IsAttackCombo = "IsAttackingCombo";
+            public static readonly string CanMove = "CanMove";
         }
     }
 }

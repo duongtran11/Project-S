@@ -100,6 +100,14 @@ public class NPCController : MonoBehaviour
         IsBlocking = true;
         _animator.SetBool(AnimatorString.Agent.IsBlocking, true);
     }
+    public void GotHit()
+    {
+        _animator.SetTrigger(AnimatorString.Agent.GotHitTrigger);
+    }
+    public void Dead()
+    {
+        _animator.SetTrigger(AnimatorString.Agent.DeadTrigger);
+    }
     private int SetFacingDirection()
     {
         var direction = _target.position.x >= transform.position.x ? 1 : -1;
