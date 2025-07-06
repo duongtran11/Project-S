@@ -5,12 +5,14 @@ using UnityEngine.InputSystem;
 
 namespace App.Runtime.Agent
 {
-    public class PlayerController : MonoBehaviour
+    public class PlayerController : MonoBehaviour, IDamageable
     {
         private Rigidbody2D _rb;
         private Animator _animator;
 
         #region Serialized Properties
+        [SerializeField] private float _maxHealth = 100f;
+        [SerializeField] private float _currentHealth;
         [SerializeField] private float _moveSpeed = 2f;
         [SerializeField] private float _jumpForce = 10f;
         #endregion
@@ -124,6 +126,18 @@ namespace App.Runtime.Agent
                 return true;
             }
             return false;
+        }
+
+        public void OnHit(int damage)
+        {
+            if (_currentHealth <= _maxHealth)
+            {
+                _currentHealth -= damage;
+            }
+            if (_currentHealth < 0)
+            {
+                _animator.SetTrigger(AnimatorString.Agent.DeadTrigger);
+            }
         }
     }
 }

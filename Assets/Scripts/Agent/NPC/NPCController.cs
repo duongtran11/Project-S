@@ -1,112 +1,126 @@
 using App.Runtime.Utilities;
 using UnityEngine;
 
-public class NPCController : MonoBehaviour
+namespace App.Runtime.Agent
 {
-    private Rigidbody2D _rb;
-    private Animator _animator;
-
-    #region Serialized field
-    [SerializeField] private Transform _target;
-    [SerializeField] private float _walkSpeed = 1f;
-    [SerializeField] private float _runSpeed = 2f;
-    [SerializeField] private float _jumpForce = 5f;
-    [SerializeField] private float _maxAttackRange = 0.7f;
-    [SerializeField] private float _maxRangeToRun = 10f;
-    [SerializeField] private Transform _attack01hit;
-    [SerializeField] private Transform _attack02hit;
-    [SerializeField] private Transform _attack03hit;
-    #endregion
-
-    public bool _isGrounded = true;
-    public bool _isJumping;
-    public bool _isFalling;
-    public bool _isAttacking;
-    public bool IsAttacking
+    public class NPCController : MonoBehaviour, IDamageable
     {
-        get
-        {
-            _isAttacking = _animator.GetBool(AnimatorString.Agent.IsAttackSingle);
-            return _isAttacking;
-        }
-        set
-        {
-            _isAttacking = value;
-        }
-    }
+        private Rigidbody2D _rb;
+        private Animator _animator;
 
-    public bool IsBlocking { get; private set; }
+        #region Serialized field
+        [SerializeField] private Transform _target;
+        [SerializeField] private float _maxHealth = 100f;
+        [SerializeField] private float _currentHealth;
+        [SerializeField] private float _walkSpeed = 1f;
+        [SerializeField] private float _runSpeed = 2f;
+        [SerializeField] private float _jumpForce = 5f;
+        [SerializeField] private float _maxAttackRange = 0.7f;
+        [SerializeField] private float _maxRangeToRun = 10f;
+        #endregion
 
-    private void Awake()
-    {
-        _rb = GetComponent<Rigidbody2D>();
-        _animator = GetComponent<Animator>();
-    }
-    private void FixedUpdate()
-    {
-        if (Mathf.Abs(_target.position.x - transform.position.x) < _maxAttackRange)
+        public bool _isGrounded = true;
+        public bool _isJumping;
+        public bool _isFalling;
+        public bool _isAttacking;
+        public bool IsAttacking
         {
-            Attack();
-            // More attack logics
-        }
-        else
-        {
-            if (Mathf.Abs(_target.position.x - transform.position.x) <= _maxRangeToRun)
+            get
             {
-                Walk();
+                _isAttacking = _animator.GetBool(AnimatorString.Agent.IsAttackSingle);
+                return _isAttacking;
+            }
+            set
+            {
+                _isAttacking = value;
+            }
+        }
+
+        public bool IsBlocking { get; private set; }
+
+        private void Awake()
+        {
+            _rb = GetComponent<Rigidbody2D>();
+            _animator = GetComponent<Animator>();
+        }
+        private void FixedUpdate()
+        {
+            if (Mathf.Abs(_target.position.x - transform.position.x) < _maxAttackRange)
+            {
+                Attack();
+                // More attack logics
             }
             else
             {
-                Run();
+                if (Mathf.Abs(_target.position.x - transform.position.x) <= _maxRangeToRun)
+                {
+                    Walk();
+                }
+                else
+                {
+                    Run();
+                }
             }
         }
-    }
-    private void Walk()
-    {
-        int direction = SetFacingDirection();
-        _rb.linearVelocity = new Vector2(_walkSpeed * direction, _rb.linearVelocity.y);
-        _animator.SetTrigger(AnimatorString.Agent.WalkTrigger);
-    }
-    private void Run()
-    {
-        int direction = SetFacingDirection();
-        _rb.linearVelocity = new Vector2(_runSpeed * direction, _rb.linearVelocity.y);
-        _animator.SetTrigger(AnimatorString.Agent.RunTrigger);
-    }
-    private void Jump()
-    {
-        if (!_isGrounded)
+        private void Walk()
         {
-            return;
+            int direction = SetFacingDirection();
+            _rb.linearVelocity = new Vector2(_walkSpeed * direction, _rb.linearVelocity.y);
+            _animator.SetTrigger(AnimatorString.Agent.WalkTrigger);
         }
-        _rb.linearVelocity = new Vector2(_rb.linearVelocity.x, _jumpForce);
-        _animator.SetTrigger(AnimatorString.Agent.JumpTrigger);
-    }
-    private void Attack()
-    {
-        if (!_isGrounded)
+        private void Run()
         {
-            return;
+            int direction = SetFacingDirection();
+            _rb.linearVelocity = new Vector2(_runSpeed * direction, _rb.linearVelocity.y);
+            _animator.SetTrigger(AnimatorString.Agent.RunTrigger);
         }
-        IsAttacking = true;
-        _animator.SetBool(AnimatorString.Agent.IsAttackSingle, true);
-    }
-    private void Block()
-    {
-        if (!_isGrounded)
+        private void Jump()
         {
-            return;
+            if (!_isGrounded)
+            {
+                return;
+            }
+            _rb.linearVelocity = new Vector2(_rb.linearVelocity.x, _jumpForce);
+            _animator.SetTrigger(AnimatorString.Agent.JumpTrigger);
         }
-        IsBlocking = true;
-        _animator.SetBool(AnimatorString.Agent.IsBlocking, true);
-    }
-    private int SetFacingDirection()
-    {
-        var direction = _target.position.x >= transform.position.x ? 1 : -1;
-        if (direction > 0 != transform.localScale.x > 0)
+        private void Attack()
         {
-            transform.localScale *= new Vector2(-1f, 1f);
+            if (!_isGrounded)
+            {
+                return;
+            }
+            IsAttacking = true;
+            _animator.SetBool(AnimatorString.Agent.IsAttackSingle, true);
         }
-        return direction;
+        private void Block()
+        {
+            if (!_isGrounded)
+            {
+                return;
+            }
+            IsBlocking = true;
+            _animator.SetBool(AnimatorString.Agent.IsBlocking, true);
+        }
+        private int SetFacingDirection()
+        {
+            var direction = _target.position.x >= transform.position.x ? 1 : -1;
+            if (direction > 0 != transform.localScale.x > 0)
+            {
+                transform.localScale *= new Vector2(-1f, 1f);
+            }
+            return direction;
+        }
+
+        public void OnHit(int damage)
+        {
+            if (_currentHealth <= _maxHealth)
+            {
+                _currentHealth -= damage;
+            }
+            if (_currentHealth < 0)
+            {
+                _animator.SetTrigger(AnimatorString.Agent.DeadTrigger);
+            }
+        }
     }
 }
