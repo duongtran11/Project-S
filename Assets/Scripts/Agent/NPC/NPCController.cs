@@ -68,12 +68,20 @@ namespace App.Runtime.Agent
         }
         private void Walk()
         {
+            if (!CanMove)
+            {
+                return;
+            }
             int direction = SetFacingDirection();
             _rb.linearVelocity = new Vector2(_walkSpeed * direction, _rb.linearVelocity.y);
             _animator.SetTrigger(AnimatorString.Agent.WalkTrigger);
         }
         private void Run()
         {
+            if (!CanMove)
+            {
+                return;
+            }
             int direction = SetFacingDirection();
             _rb.linearVelocity = new Vector2(_runSpeed * direction, _rb.linearVelocity.y);
             _animator.SetTrigger(AnimatorString.Agent.RunTrigger);
