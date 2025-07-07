@@ -20,23 +20,8 @@ namespace App.Runtime.Agent
         #endregion
 
         private bool _isGrounded = true;
-        private bool _isJumping;
-        private bool _isFalling;
-        private bool _isAttacking;
         private bool _isAlive = true;
         private bool _canMove = true;
-        public bool IsAttacking
-        {
-            get
-            {
-                _isAttacking = _animator.GetBool(AnimatorString.Agent.IsAttackSingle);
-                return _isAttacking;
-            }
-            set
-            {
-                _isAttacking = value;
-            }
-        }
         private bool CanMove
         {
             get
@@ -108,8 +93,7 @@ namespace App.Runtime.Agent
             {
                 return;
             }
-            IsAttacking = true;
-            _animator.SetBool(AnimatorString.Agent.IsAttackSingle, true);
+            _animator.SetBool(AnimatorString.NPC.Attack01Trigger, true);
         }
         private void Block()
         {
