@@ -15,12 +15,12 @@ namespace App.Runtime.Agent
         [SerializeField] private float _walkSpeed = 1f;
         [SerializeField] private float _runSpeed = 2f;
         [SerializeField] private float _jumpForce = 5f;
-        [SerializeField] private float _maxAttackRange = 0.7f;
         [SerializeField] private float _maxRangeToRun = 10f;
         #endregion
 
         private bool _isGrounded = true;
         private bool _isAlive = true;
+        private bool _detected = false;
         private bool _canMove = true;
         private bool CanMove
         {
@@ -34,6 +34,11 @@ namespace App.Runtime.Agent
                 _canMove = value;
                 _animator.SetBool(AnimatorString.Agent.CanMove, value);
             }
+        }
+        public bool Detected
+        {
+            get { return _detected; }
+            set { _detected = value; }
         }
 
         public bool IsBlocking { get; private set; }
@@ -49,10 +54,9 @@ namespace App.Runtime.Agent
             {
                 return;
             }
-            if (Mathf.Abs(_target.position.x - transform.position.x) < _maxAttackRange)
+            if (_detected)
             {
                 Attack();
-                // More attack logics
             }
             else
             {
