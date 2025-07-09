@@ -13,7 +13,9 @@ namespace App.Runtime.Agent
         {
             if (collision.CompareTag("Player"))
             {
-                _controller.Detected = true;
+                IDamageable player = collision.GetComponent<IDamageable>();
+                if (player.IsAlive)
+                    _controller.Detected = true;
             }
         }
         private void OnTriggerExit2D(Collider2D collision)

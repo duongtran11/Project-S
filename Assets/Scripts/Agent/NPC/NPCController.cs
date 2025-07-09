@@ -10,7 +10,7 @@ namespace App.Runtime.Agent
         private Animator _animator;
 
         #region Serialized field
-        [SerializeField] private Transform _target;
+        [SerializeField] private PlayerController _target;
         [SerializeField] private float _maxHealth = 100f;
         [SerializeField] private float _currentHealth;
         [SerializeField] private float _walkSpeed = 1f;
@@ -21,6 +21,7 @@ namespace App.Runtime.Agent
 
         public float MaxHealth { get => _maxHealth; set => _maxHealth = value; }
         public float CurrentHealth { get => _currentHealth; set => _currentHealth = value; }
+        public bool IsAlive { get => _isAlive; set => _isAlive = value; }
 
         private bool _isGrounded = true;
         private bool _isAlive = true;
@@ -55,6 +56,10 @@ namespace App.Runtime.Agent
         }
         private void FixedUpdate()
         {
+            if (!_target.IsAlive)
+            {
+                return;
+            }
             if (!_isAlive)
             {
                 return;
@@ -65,7 +70,7 @@ namespace App.Runtime.Agent
             }
             else
             {
-                if (Mathf.Abs(_target.position.x - transform.position.x) <= _maxRangeToRun)
+                if (Mathf.Abs(_target.transform.position.x - transform.position.x) <= _maxRangeToRun)
                 {
                     Walk();
                 }
@@ -123,7 +128,7 @@ namespace App.Runtime.Agent
         }
         private int SetFacingDirection()
         {
-            var direction = _target.position.x >= transform.position.x ? 1 : -1;
+            var direction = _target.transform.position.x >= transform.position.x ? 1 : -1;
             if (direction > 0 != transform.localScale.x > 0)
             {
                 transform.localScale *= new Vector2(-1f, 1f);
@@ -141,6 +146,7 @@ namespace App.Runtime.Agent
             }
             else
             {
+                _isAlive = false;
                 _animator.SetTrigger(AnimatorString.Agent.DeadTrigger);
             }
         }

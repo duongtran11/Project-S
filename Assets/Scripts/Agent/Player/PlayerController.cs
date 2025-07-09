@@ -20,6 +20,7 @@ namespace App.Runtime.Agent
 
         public float MaxHealth { get => _maxHealth; set => _maxHealth = value; }
         public float CurrentHealth { get => _currentHealth; set => _currentHealth = value; }
+        public bool IsAlive { get => _isAlive; set => _isAlive = value; }
 
         private float _moveInput;
         private float _jumpInput;
@@ -80,6 +81,10 @@ namespace App.Runtime.Agent
         }
         public void Move(InputAction.CallbackContext ctx)
         {
+            if (!_isAlive)
+            {
+                return;
+            }
             _moveInput = ctx.ReadValue<Vector2>().x;
             SetFacingDirection(_moveInput);
         }
@@ -149,6 +154,7 @@ namespace App.Runtime.Agent
             }
             else
             {
+                _isAlive = false;
                 _animator.SetTrigger(AnimatorString.Agent.DeadTrigger);
             }
         }
