@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using App.Runtime.Utilities;
 using UnityEngine;
@@ -17,12 +18,12 @@ namespace App.Runtime.Agent
         [SerializeField] private float _jumpForce = 10f;
         #endregion
 
+        public float MaxHealth { get => _maxHealth; set => _maxHealth = value; }
+        public float CurrentHealth { get => _currentHealth; set => _currentHealth = value; }
+
         private float _moveInput;
         private float _jumpInput;
         private bool _isGrounded = true;
-        private bool _isJumping;
-        private bool _isFalling;
-        private bool _isAttacking;
         private bool _isAlive = true;
         private bool _canMove = true;
         private bool CanMove
@@ -38,6 +39,8 @@ namespace App.Runtime.Agent
                 _animator.SetBool(AnimatorString.Agent.CanMove, value);
             }
         }
+
+        public Action<float> OnHealthChanged { get; set; }
 
         void Awake()
         {
@@ -64,7 +67,6 @@ namespace App.Runtime.Agent
             // Handle falling
             if (_rb.linearVelocity.y < 0)
             {
-                _isFalling = true;
                 _animator.SetBool(AnimatorString.Agent.IsFalling, true);
                 if (IsGroundDetect())
                 {
@@ -92,7 +94,6 @@ namespace App.Runtime.Agent
                 _jumpInput = ctx.ReadValue<float>();
                 _rb.linearVelocity = new Vector2(_rb.linearVelocity.x, _jumpInput * _jumpForce);
                 _isGrounded = false;
-                _isJumping = true;
                 _animator.SetTrigger(AnimatorString.Agent.JumpTrigger);
             }
         }
@@ -104,7 +105,6 @@ namespace App.Runtime.Agent
             }
             if (ctx.started)
             {
-                _isAttacking = true;
                 _animator.SetTrigger(AnimatorString.Agent.AttackTrigger);
             }
         }
@@ -142,6 +142,7 @@ namespace App.Runtime.Agent
         public void OnHit(int damage)
         {
             _currentHealth -= damage;
+            OnHealthChanged?.Invoke(damage);
             if (_currentHealth > 0)
             {
                 _animator.SetTrigger(AnimatorString.Agent.GotHitTrigger);

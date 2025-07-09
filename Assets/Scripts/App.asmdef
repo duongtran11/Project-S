@@ -2,7 +2,8 @@
     "name": "App",
     "rootNamespace": "",
     "references": [
-        "GUID:75469ad4d38634e559750d17036d5f7c"
+        "GUID:75469ad4d38634e559750d17036d5f7c",
+        "GUID:413bd82789b284e4dba1de471897d73a"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

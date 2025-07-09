@@ -1,3 +1,4 @@
+using System;
 using App.Runtime.Utilities;
 using UnityEngine;
 
@@ -17,6 +18,9 @@ namespace App.Runtime.Agent
         [SerializeField] private float _jumpForce = 5f;
         [SerializeField] private float _maxRangeToRun = 10f;
         #endregion
+
+        public float MaxHealth { get => _maxHealth; set => _maxHealth = value; }
+        public float CurrentHealth { get => _currentHealth; set => _currentHealth = value; }
 
         private bool _isGrounded = true;
         private bool _isAlive = true;
@@ -42,6 +46,7 @@ namespace App.Runtime.Agent
         }
 
         public bool IsBlocking { get; private set; }
+        public Action<float> OnHealthChanged { get; set; }
 
         private void Awake()
         {
@@ -129,6 +134,7 @@ namespace App.Runtime.Agent
         public void OnHit(int damage)
         {
             _currentHealth -= damage;
+            OnHealthChanged?.Invoke(damage);
             if (_currentHealth > 0)
             {
                 _animator.SetTrigger(AnimatorString.Agent.GotHitTrigger);
