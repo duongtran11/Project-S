@@ -12,7 +12,7 @@ namespace App.Runtime.Utilities
             public static readonly string DeadTrigger = "Dead";
             public static readonly string GroundedTrigger = "Grounded";
 
-            public static readonly string IsAttackSingle = "IsAttacking";
+            public static readonly string IsAttack = "IsAttack";
             public static readonly string IsWalking = "IsWalking";
             public static readonly string IsRunning = "IsRunning";
             public static readonly string IsFalling = "IsFalling";

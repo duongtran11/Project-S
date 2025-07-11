@@ -25,19 +25,19 @@ namespace App.Runtime.Agent
         private float _moveInput;
         private float _jumpInput;
         private bool _isGrounded = true;
+        private bool _isAttack;
         private bool _isAlive = true;
-        private bool _canMove = true;
-        private bool CanMove
+        private bool IsAttack
         {
             get
             {
-                _canMove = _animator.GetBool(AnimatorString.Agent.CanMove);
-                return _canMove;
+                _isAttack = _animator.GetBool(AnimatorString.Agent.IsAttack);
+                return _isAttack;
             }
             set
             {
-                _canMove = value;
-                _animator.SetBool(AnimatorString.Agent.CanMove, value);
+                _isAttack = value;
+                _animator.SetBool(AnimatorString.Agent.IsAttack, value);
             }
         }
 
@@ -56,7 +56,7 @@ namespace App.Runtime.Agent
                 return;
             }
             // Handle moving left and right
-            if (CanMove)
+            if (!IsAttack)
             {
                 _rb.linearVelocity = new Vector2(_moveInput * _moveSpeed, _rb.linearVelocity.y);
                 if (_isGrounded)
@@ -90,7 +90,7 @@ namespace App.Runtime.Agent
         }
         public void Jump(InputAction.CallbackContext ctx)
         {
-            if (!_isGrounded)
+            if (!_isGrounded || _isAttack)
             {
                 return;
             }
@@ -112,14 +112,6 @@ namespace App.Runtime.Agent
             {
                 _animator.SetTrigger(AnimatorString.Agent.AttackTrigger);
             }
-        }
-        public void GotHit()
-        {
-            _animator.SetTrigger(AnimatorString.Agent.GotHitTrigger);
-        }
-        public void Dead()
-        {
-            _animator.SetTrigger(AnimatorString.Agent.DeadTrigger);
         }
         private void SetFacingDirection(float direction)
         {

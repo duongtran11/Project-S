@@ -232,6 +232,21 @@ AnimatorStateTransition:
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
   m_CanTransitionToSelf: 1
+--- !u!114 &-6656994992251747128
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed0659fccac31324589fe6fa223648f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ParamName: IsAttack
+  OnStateEnterValue: 1
+  OnStateExitValue: 0
 --- !u!1107 &-6218476180928447599
 AnimatorStateMachine:
   serializedVersion: 6
@@ -542,7 +557,7 @@ AnimatorController:
     m_DefaultInt: 0
     m_DefaultBool: 0
     m_Controller: {fileID: 9100000}
-  - m_Name: CanMove
+  - m_Name: IsAttack
     m_Type: 4
     m_DefaultFloat: 0
     m_DefaultInt: 0
@@ -684,6 +699,7 @@ AnimatorState:
   - {fileID: 4896932761437846612}
   m_StateMachineBehaviours:
   - {fileID: 8173376837215633856}
+  - {fileID: -6656994992251747128}
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
@@ -698,6 +714,21 @@ AnimatorState:
   m_MirrorParameter: 
   m_CycleOffsetParameter: 
   m_TimeParameter: 
+--- !u!114 &3939148215329849292
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed0659fccac31324589fe6fa223648f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ParamName: IsAttack
+  OnStateEnterValue: 1
+  OnStateExitValue: 0
 --- !u!1107 &4621960382698597434
 AnimatorStateMachine:
   serializedVersion: 6
@@ -760,6 +791,7 @@ AnimatorState:
   - {fileID: -8461138685022035687}
   m_StateMachineBehaviours:
   - {fileID: -6814822119546580534}
+  - {fileID: 3939148215329849292}
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
