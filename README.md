@@ -7,4 +7,4 @@ An 2D fighting game set in feudal Japan, designed to teach students the fundamen
 * Player and enemy can do a single attack or a combo
 * UI health bar
 # Demo 
-![Demo](https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExdHlhdGp2cGl1azR2bHp3MW4zYmJkM3FhZGRzaXpoNTdkZ2U5cmpweCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ZdYKnuqvaKKDXUGFy2/giphy.gif)
+![Demo](https://github.com/duongtran11/Project-S/blob/test/Assets/Docs/project_s_giphy.gif)
