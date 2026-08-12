@@ -72,7 +72,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 20
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -137,12 +137,12 @@ TextureImporter:
       name: Walk_0
       rect:
         serializedVersion: 2
-        x: 25
+        x: 26
         y: 0
-        width: 50
-        height: 84
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 83
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.4939759}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +159,12 @@ TextureImporter:
       name: Walk_1
       rect:
         serializedVersion: 2
-        x: 153
+        x: 154
         y: 0
-        width: 50
-        height: 85
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.48809522}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +181,12 @@ TextureImporter:
       name: Walk_2
       rect:
         serializedVersion: 2
-        x: 281
+        x: 282
         y: 0
-        width: 53
-        height: 84
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 51
+        height: 83
+      alignment: 9
+      pivot: {x: 0.49019608, y: 0.4939759}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +203,12 @@ TextureImporter:
       name: Walk_3
       rect:
         serializedVersion: 2
-        x: 409
+        x: 410
         y: 0
-        width: 50
-        height: 83
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +225,12 @@ TextureImporter:
       name: Walk_4
       rect:
         serializedVersion: 2
-        x: 537
+        x: 538
         y: 0
-        width: 50
-        height: 84
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 83
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.4939759}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +247,12 @@ TextureImporter:
       name: Walk_5
       rect:
         serializedVersion: 2
-        x: 665
+        x: 666
         y: 0
-        width: 50
-        height: 85
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.48809522}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +269,12 @@ TextureImporter:
       name: Walk_6
       rect:
         serializedVersion: 2
-        x: 793
+        x: 794
         y: 0
-        width: 54
-        height: 84
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 52
+        height: 83
+      alignment: 9
+      pivot: {x: 0.48076922, y: 0.4939759}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +291,12 @@ TextureImporter:
       name: Walk_7
       rect:
         serializedVersion: 2
-        x: 921
+        x: 922
         y: 0
-        width: 50
-        height: 83
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,7 +313,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: a3749a6676998ff4dbe11cdfe909a34f
     internalID: 0
     vertices: []
     indices: 
@@ -321,7 +321,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.390625,"y":0.640625},"pivotPixels":{"x":25.0,"y":41.0},"autoSlicingMethod":0,"spriteAlignment":9,"pivotUnitMode":1,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Walk_0: 4035959289877228764
       Walk_1: -982904232830982447
