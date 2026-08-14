@@ -13,49 +13,49 @@ public class SimplePlayerController : MonoBehaviour
     Rigidbody2D _rb;
     Animator _anim;
     AnimState _state = AnimState.Idle;
-    // AnimState State
-    // {
-    //     get
-    //     {
-    //         return _state;
-    //     }
-    //     set
-    //     {
-    //         if (_state != value)
-    //         {
-    //             _state = value;
-    //         }
-    //     }
-    // }
+    AnimState State
+    {
+        get 
+        { 
+            return _state; 
+        }
+        set
+        {
+            _state = value;
+            _anim.SetInteger("State", (int)_state);
+        }
+    }
+    AnimState _newState;
     [SerializeField] float _walkSpeed = 5f;
     [SerializeField] float _runSpeed = 10f;
     [SerializeField] float _jumpForce = 5f;
     [SerializeField] float _groundCheckDistance = 0.5f;
     float _moveHorizontal;
-    float _moveVertical;
     bool _isJumping;
     bool _isRunning;
     bool _isGrounded;
+    float _speed;
+    List<RaycastHit2D> hits = new List<RaycastHit2D>();
+    ContactFilter2D contactFilter;
     void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
         _anim = GetComponent<Animator>();
+
+        contactFilter = new ContactFilter2D()
+        {
+            layerMask = LayerMask.GetMask("Ground"),
+            useLayerMask = true
+        };
     }
     void Update()
     {
         _isRunning = Input.GetKey(KeyCode.LeftShift);
         _moveHorizontal = Input.GetAxis("Horizontal");
-        _moveVertical = Input.GetAxis("Vertical");
 
         if (Input.GetKeyDown(KeyCode.Space) && _isGrounded)
         {
             _isJumping = true;
-            _state = AnimState.Jump;
-            _anim.SetInteger("State", (int)_state);
-        }
-        else
-        {
-            Move();
         }
 
         if (_moveHorizontal < 0)
@@ -74,47 +74,55 @@ public class SimplePlayerController : MonoBehaviour
     {
         if (_isJumping)
         {
-            _rb.AddForceY(_jumpForce, ForceMode2D.Impulse);
+            _rb.AddForce(new Vector2(_speed, _jumpForce), ForceMode2D.Impulse);
             _isJumping = false;
+        }
+        
+        if (_isGrounded)
+        {
+            Move();
+        }
+
+        UpdateAnimationState();
+    }
+
+    void UpdateAnimationState()
+    {
+        if (!_isGrounded)
+        {
+            State = AnimState.Jump;
+        }
+        else
+        {
+            if (_moveHorizontal != 0)
+            {
+                if (_isRunning)
+                {
+                    State = AnimState.Run;
+                }
+                else
+                {
+                    State = AnimState.Walk;
+                }
+            }
+            else
+            {
+                State = AnimState.Idle;
+            }
         }
     }
 
     void Move()
     {
-        if (_moveHorizontal != 0)
-        {
-            if (_isRunning)
-            {
-                _state = AnimState.Run;
-                _rb.linearVelocity = new Vector2(_moveHorizontal * _runSpeed, _rb.linearVelocity.y);
-                _anim.SetInteger("State", (int)_state);
-            }
-            else
-            {
-                _state = AnimState.Walk;
-                _rb.linearVelocity = new Vector2(_moveHorizontal * _walkSpeed, _rb.linearVelocity.y);
-                _anim.SetInteger("State", (int)_state);
-            }
-        }
-        else
-        {
-            _state = AnimState.Idle;
-            _anim.SetInteger("State", (int)_state);
-        }
+        _speed = _isRunning ? _runSpeed : _walkSpeed;
+        _rb.linearVelocity = new Vector2(_moveHorizontal * _speed, _rb.linearVelocity.y);
     }
 
     void DetectGround()
     {
-        List<RaycastHit2D> hits = new List<RaycastHit2D>();
-        ContactFilter2D contactFilter = new ContactFilter2D()
-        {
-            layerMask = LayerMask.GetMask("Ground"),
-            useLayerMask = true
-        };
         if (Physics2D.Raycast(transform.position, Vector2.down, contactFilter, hits, _groundCheckDistance) > 0)
         {
             _isGrounded = true;
-            Debug.Log($"Ground game object {hits[0].collider.gameObject.name}");
         }
         else
         {
